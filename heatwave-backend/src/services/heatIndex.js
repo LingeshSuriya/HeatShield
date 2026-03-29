@@ -3,8 +3,8 @@
  * Valid when T >= 27°C and RH >= 40%
  */
 function calcHeatIndex(tempC, humidity) {
-  const T = tempC
-  const H = humidity
+  const T = Number(tempC)   
+  const H = Number(humidity)
 
   if (T < 27 || H < 40) return T
 

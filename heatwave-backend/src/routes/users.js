@@ -1,4 +1,3 @@
-
 const router = require('express').Router()
 const pool   = require('../../config/db')
 
@@ -34,12 +33,17 @@ router.post('/', async (req, res, next) => {
   } catch (err) { next(err) }
 })
 
+// PATCH /api/users/:id/location
+// Body: { lat, lng }
+// Called when user shares their GPS location
 router.patch('/:id/location', async (req, res, next) => {
   try {
     const { lat, lng } = req.body
+    if (!lat || !lng)
+      return res.status(400).json({ success: false, error: 'lat and lng are required' })
     const { rows } = await pool.query(
       'UPDATE users SET lat = $1, lng = $2 WHERE id = $3 RETURNING *',
-      [lat, lng, req.params.id]
+      [parseFloat(lat), parseFloat(lng), req.params.id]
     )
     if (!rows.length) return res.status(404).json({ success: false, error: 'User not found' })
     res.json({ success: true, data: rows[0] })
